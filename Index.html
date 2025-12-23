@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff7e6, #fff1f3);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #4a2c2a;
+    }
+
+    .card {
+      background: white;
+      padding: 34px 26px;
+      width: 90%;
+      max-width: 420px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: none;
+      background: #fbbf24;
+      color: #5a3b00;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #f59e0b;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Floating Sunflowers */
+    .sunflower {
+      position: absolute;
+      font-size: 26px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sunflowers -->
+  <div class="sunflower" style="left:10%; animation-delay:0s;">🌻</div>
+  <div class="sunflower" style="left:30%; animation-delay:2s;">🌻</div>
+  <div class="sunflower" style="left:50%; animation-delay:4s;">🌻</div>
+  <div class="sunflower" style="left:70%; animation-delay:1s;">🌻</div>
+  <div class="sunflower" style="left:85%; animation-delay:3s;">🌻</div>
+
+  <!-- PAGE 1 -->
+  <div class="card" id="page1">
+    <h1>To my Pretty Little Baby 🤍</h1>
+    <p>Open with a smile.</p>
+    <button onclick="goToPage(2)">Click to open your secret note</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="card hidden" id="page2">
+    <p>
+      Hey love,<br>
+      I know today isn’t one of those easy days.<br>
+      Your body’s tired, your mood’s all over the place,<br>
+      and still… you’re doing your best.
+    </p>
+
+    <p>
+      I just want you to know<br>
+      I love you. A lot.
+    </p>
+
+    <p>
+      So tonight, no stress, no overthinking,<br>
+      no fights, no expectations.<br>
+      Just you, me, and Pani Puri.
+    </p>
+
+    <p>
+      Would you go on a small pani puri date with me? 🌸
+    </p>
+
+    <p>
+      Today, 23rd December<br>
+      At 8:00 pm
+    </p>
+
+    <p>
+      I’ll bring the love.<br>
+      You just bring yourself.
+    </p>
+
+    <button onclick="goToPage(3)">Continue</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="card hidden" id="page3">
+    <h1>So… 🤍</h1>
+    <p>Will you come?</p>
+
+    <button onclick="replyYes()">Yes</button>
+    <button onclick="replyNo()" style="margin-left:10px;background:#fecdd3;">No</button>
+
+    <p id="reply" style="margin-top:18px;"></p>
+  </div>
+
+  <script>
+    function goToPage(page) {
+      document.getElementById('page1').classList.add('hidden');
+      document.getElementById('page2').classList.add('hidden');
+      document.getElementById('page3').classList.add('hidden');
+      document.getElementById('page' + page).classList.remove('hidden');
+    }
+
+    function replyYes() {
+      document.getElementById('reply').innerText =
+        "Yay 🤍 Pani puri date locked.";
+    }
+
+    function replyNo() {
+      document.getElementById('reply').innerText =
+        "That’s okay 🤍 I still love you.";
+    }
+  </script>
+
+</body>
+</html>
